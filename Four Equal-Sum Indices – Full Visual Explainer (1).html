@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Four Equal-Sum Indices – Full Visual Explainer</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0e14;--panel:#131824;--ink:#e6edf3;--mut:#8b98ad;--cy:#22d3ee;--pu:#a78bfa;--ye:#facc15;--gr:#34d399;--rd:#f87171;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html,body{height:100%;margin:0;background:#05070b;color:var(--ink);font-family:'Space Grotesk',system-ui,sans-serif}
+body{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;overflow:hidden}
+#wrap{width:360px;height:640px;transform-origin:top center}
+#stage{width:360px;height:640px;background:var(--bg);border-radius:18px;position:relative;overflow:hidden;box-shadow:0 0 0 1px #1f2736;display:flex;flex-direction:column;padding:12px;gap:7px;box-sizing:border-box}
+.mono{font-family:'JetBrains Mono',ui-monospace,monospace}
+#bar{height:3px;background:#1a2133;border-radius:2px;flex:none}#bar i{display:block;height:100%;width:0;background:var(--cy)}
+#voice{font-size:12.5px;color:#c4cede;line-height:1.35;height:52px;overflow:hidden;flex:none;border-left:3px solid var(--cy);padding-left:8px}
+#arr{display:flex;gap:6px;justify-content:center;flex:none}
+.c{width:42px;text-align:center}
+.v{height:40px;line-height:40px;border-radius:8px;background:var(--panel);border:2px solid #222b3d;font-size:20px;font-weight:700;transition:all .3s}
+.i{font-size:11px;color:var(--mut);margin-top:2px}.p{height:15px;font-size:12px;font-weight:700}
+.v.cy{border-color:var(--cy);color:var(--cy);box-shadow:0 0 14px #22d3ee55}
+.v.pu{border-color:var(--pu);color:var(--pu);box-shadow:0 0 14px #a78bfa55}
+.v.gr{border-color:var(--gr);color:var(--gr);box-shadow:0 0 14px #34d39966;background:#0f2a22}
+.v.rd{border-color:var(--rd);color:var(--rd);box-shadow:0 0 14px #f8717166;background:#2a1215}
+#sl{height:40px;display:flex;gap:10px;justify-content:center;align-items:flex-start;flex:none;font-size:15px}
+.sg{display:flex;gap:5px}.sw{text-align:center}.sw small{display:block;font-size:9.5px;margin-top:1px}.sw.a small{color:var(--cy)}.sw.b small{color:var(--pu)}
+.s{width:34px;height:24px;border:2px dashed #3a465e;border-radius:6px;text-align:center;line-height:20px;color:var(--ye);font-weight:700;font-size:13px}
+.s.f{border-style:solid;border-color:var(--ye);background:#2a2410}
+#big{font-size:19px;font-weight:700;text-align:center;height:48px;display:flex;align-items:center;justify-content:center;line-height:1.15;flex:none}
+#eq{font-size:13.5px;text-align:center;height:50px;color:var(--ye);font-weight:700;display:flex;align-items:center;justify-content:center;line-height:1.35;white-space:pre-line;flex:none}
+#eq.gr{color:var(--gr)}#eq.rd{color:var(--rd)}
+#mid{display:flex;gap:8px;flex:1;min-height:0}
+#code{flex:1.5;background:var(--panel);border-radius:10px;padding:8px 4px;font-size:10px;line-height:1.6;overflow:hidden;white-space:pre;position:relative}
+#code div{padding:0 4px;border-radius:4px;color:#8fa1bb}
+#code div.n{animation:t .5s steps(18)}
+#code div.hl{background:#22d3ee22;color:#fff;box-shadow:inset 3px 0 var(--cy)}
+@keyframes t{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+#side{flex:1;display:flex;flex-direction:column;gap:6px;min-width:0}
+.box{background:var(--panel);border-radius:10px;padding:7px;font-size:10px;overflow:hidden}
+#mb{flex:3}#rb{flex:1}
+.box h4{margin:0 0 4px;font-size:10px;color:var(--mut);font-weight:700}
+#map{columns:2;column-gap:4px}
+.row{display:flex;justify-content:space-between;padding:1px 4px;border-radius:5px;margin-bottom:2px;background:#1a2133;break-inside:avoid}
+.row b{color:var(--ye)}.row span{color:var(--pu)}
+.row.new{background:#0f2a22;outline:1px solid var(--gr);animation:p .5s}
+.row.hit{background:#2a2410;outline:1px solid var(--ye)}
+@keyframes p{from{transform:scale(1.15)}to{transform:scale(1)}}
+#viz{flex:1;background:var(--panel);border-radius:10px;padding:10px;display:none;overflow:hidden;font-size:11px}
+.lp{border:2px solid var(--cy);border-radius:8px;padding:16px 8px 8px;position:relative;margin-top:2px;animation:p .4s}
+.lp .lp{border-color:var(--pu)}.lp .lp .lp{border-color:var(--ye)}.lp .lp .lp .lp{border-color:var(--rd)}
+.lp>em{position:absolute;top:1px;left:8px;font-style:normal;font-size:10px;color:var(--mut)}
+.dup{display:flex;gap:8px}.dup>div{flex:1}.dup h5{margin:0 0 6px;font-size:10px;color:var(--mut)}
+.pf{font-size:11.5px;line-height:1.45;margin-bottom:8px;color:#9fb0c8}.pf.cur{color:#fff;border-left:3px solid var(--gr);padding-left:7px}
+#ctl{display:flex;gap:8px;align-items:center}
+button{background:#1a2133;color:var(--ink);border:1px solid #2a354b;border-radius:8px;padding:7px 12px;font:inherit;font-size:13px;cursor:pointer}
+button:focus-visible{outline:2px solid var(--cy)}
+#sc{font-size:12px;color:var(--mut);min-width:54px;text-align:center}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<div id="wrap"><div id="stage">
+<div id="bar"><i id="pg"></i></div><div id="voice"></div><div id="arr"></div><div id="sl" class="mono"></div>
+<div id="big"></div><div id="eq" class="mono"></div>
+<div id="mid"><div id="code" class="mono"></div>
+<div id="side"><div class="box" id="mb"><h4>mp : sum → first pair</h4><div id="map" class="mono"></div></div>
+<div class="box" id="rb"><h4>res</h4><div id="res" class="mono"></div></div></div>
+<div id="viz"></div></div>
+</div></div>
+<div id="ctl"><button id="pv" aria-label="Previous">‹</button><button id="pl">Pause</button><button id="nx" aria-label="Next">›</button><button id="sp">1×</button><span id="sc"></span></div>
+<script>
+const A=[3,4,7,1,2,9,8];
+const BF=["for (i=0; i<n; i++)"," for (j=i+1; j<n; j++)","  for (k=i+1; k<n; k++)","   for (l=k+1; l<n; l++) {","    if (k==j || l==j) continue;","    if (arr[i]+arr[j] ==","        arr[k]+arr[l]) {","      cur = {i,j,k,l};","      if (res.empty()||cur<res)","        res = cur;","    }","   }"];
+const OP=["unordered_map<int,","  pair<int,int>> mp;","vector<int> res;","for (i=0; i<n; i++)"," for (j=i+1; j<n; j++) {","  int sum = arr[i]+arr[j];","  if (mp.find(sum)==mp.end()){","    mp[sum] = {i,j};","    continue;","  }","  int a = mp[sum].first;","  int b = mp[sum].second;","  if (a==i||a==j||b==i||b==j)","    continue;","  vector<int> cur={a,b,i,j};","  if (res.empty() || cur<res)","    res = cur;"," }","if (res.empty())","  return {-1,-1,-1,-1};","return res;"];
+const PR=["Let [a,b,c,d] be the best answer, with sum s. Let p be the first pair stored for s, so p ≤ (a,b).","If p ≠ (a,b) and p is disjoint from (a,b), then [p,(a,b)] is valid and smaller. So p overlaps (a,b).","Likewise, if p were disjoint from (c,d), [p,(c,d)] would be valid and smaller. So p overlaps (c,d) too.","(a,b) and (c,d) are disjoint, so p = {e1,e2} with e1 in (a,b), e2 in (c,d). Others: a′ and c′.","arr[e1]+arr[e2] = arr[e1]+arr[a′] ⇒ arr[e2] = arr[a′]. Likewise arr[e1] = arr[c′].","So arr[a′]+arr[c′] = s. That pair is disjoint from p and not earlier than p, so [p, that pair] is valid and smaller. Contradiction.","Hence p = (a,b). When (c,d) is visited, mp returns (a,b), so the best answer is always a candidate. ∎ (any integers)"];
+const lt=(x,y)=>{for(let i=0;i<x.length;i++)if(x[i]!=y[i])return x[i]<y[i];return false};
+const PS=(a,b)=>`(${a},${b})`;
+const mf=h=>[[7,"(0,1)"],[10,"(0,2)"],[4,"(0,3)"],[5,"(0,4)"],[12,"(0,5)"],[11,"(0,6)"]].map(r=>r[0]==h?[r[0],r[1],2]:r);
+const R0={cy:[],pu:[],gr:[],rd:[],ptr:null,slots:null,arr:null,viz:null,map:[],res:null};
+// dry run generated from the real algorithm
+const dry=[];(()=>{const mp=new Map();let res=null;
+const mm=(k,f)=>[...mp].map(([a,v])=>[a,PS(v[0],v[1]),a==k?f:0]);
+for(let i=0;i<A.length;i++)for(let j=i+1;j<A.length;j++){const s=A[i]+A[j];const b={ptr:{i,j},cy:[i,j],pu:[],gr:[],rd:[],slots:null,big:`(${i},${j})   ${A[i]} + ${A[j]} = ${s}`,code:OP,show:21};
+ if(!mp.has(s)){mp.set(s,[i,j]);dry.push({...b,hl:[6,8],eq:`${s} not found → insert\n${s} → (${i},${j})`,cl:'',map:mm(s,1),res:res?'['+res+']':null});}
+ else{const[a,c]=mp.get(s);const cur=[a,c,i,j];const upd=!res||lt(cur,res);
+  dry.push({...b,pu:[a,c],gr:upd?[a,c,i,j]:[],hl:[14,16],eq:`${s} found → (${a},${c})\ncur=[${cur}] `+(upd?(res?`< [${res}] → update`:'→ res = cur'):`> [${res}] → keep`),cl:upd?'gr':'',map:mm(s,2),res:upd?'['+cur+']':'['+res+']'});
+  if(upd)res=cur;}}})();
+const G=[
+{v:"Part 1 · Understand: find two pairs of elements with equal sums.",p:[{...R0,big:"Part 1 · Understand",eq:"arr = [3, 4, 7, 1, 2, 9, 8]",cl:"",code:null}]},
+{v:"Pair 1 is (0,2): 3+7 = 10. Pair 2 is (3,5): 1+9 = 10. Both reach the same sum.",p:[{cy:[0,2],slots:["0","2","?","?"],big:"Pair 1 (a, b)",eq:"3 + 7 = 10"},{pu:[3,5],slots:["0","2","3","5"],big:"Pair 2 (c, d)",eq:"1 + 9 = 10"},{big:"Equal sums",eq:"10  =  10  ✓",cl:"gr"}]},
+{v:"The rules: increasing indexes in each pair, pair 1 before pair 2, four distinct indexes, smallest quadruplet.",p:[{big:"Rule 1",eq:"a < b   and   c < d",cl:""},{big:"Rule 2",eq:"(a,b) comes before (c,d)\nlexicographically"},{big:"Rule 3",eq:"a, b, c, d are all different"},{big:"Rule 4",eq:"return the lexicographically\nsmallest [a,b,c,d]"}]},
+{v:"Invalid: pairs sharing an index are rejected. (Hypothetical pairs, to show the rule.)",p:[{cy:[0,5],pu:[1,5],rd:[5],slots:["0","5","1","5"],big:"Index 5 used twice",eq:"✗ rejected: not 4 distinct indexes",cl:"rd"}]},
+{v:"Equal sums alone are not enough: (0,5) and (1,6) both give 12 and are valid, but [0,2,3,5] is smaller.",p:[{cy:[],pu:[],rd:[],gr:[0,5,1,6],slots:["0","5","1","6"],big:"Valid, but not the smallest",eq:"3+9 = 4+8 = 12 ✓\n[0,5,1,6] > [0,2,3,5]",cl:""},{gr:[0,2,3,5],slots:["0","2","3","5"],big:"Answer: [0, 2, 3, 5]",eq:"3+7 = 1+9 = 10 ✓",cl:"gr"}]},
+{v:"Part 2 · Brute force: choose i, then j > i, and add them.",p:[{...R0,cy:[0,1],ptr:{i:0,j:1},big:"Part 2 · Brute force",eq:"arr[i] + arr[j] = 3 + 4 = 7",cl:""}]},
+{v:"Choose k, then l > k, and add them.",p:[{pu:[2,3],ptr:{i:0,j:1,k:2,l:3},eq:"arr[k] + arr[l] = 7 + 1 = 8"}]},
+{v:"Compare the sums, check the four indexes are distinct, then update the answer.",p:[{eq:"7 ≠ 8   →   not a match ✗",cl:"rd"},{cy:[0,2],pu:[3,5],ptr:{i:0,j:2,k:3,l:5},eq:"10 = 10 ✓   0,2,3,5 distinct ✓\ncur = [0,2,3,5] → update res",cl:"gr"}]},
+{v:"Four nested loops: i, j, k, l, each running over the array.",p:[{...R0,viz:{t:"loops",n:1},big:"Loop 1",eq:"for i",cl:""},{viz:{t:"loops",n:2},big:"Loop 2",eq:"for i, for j"},{viz:{t:"loops",n:3},big:"Loop 3",eq:"for i, j, k"},{viz:{t:"loops",n:4},big:"Loop 4",eq:"for i, j, k, l"}]},
+{v:"The code. k starts at i+1, so pair 1 always comes before pair 2 and i never equals k or l.",p:[{...R0,code:BF,show:4,hl:3,big:"Brute-force code",eq:"",cl:""},{show:5,hl:4,eq:"only j can collide: k==j or l==j\n→ shared index → skip",cl:"rd"},{show:12,hl:[5,9],eq:"equal sums → cur = {i,j,k,l}\nkeep the smallest",cl:"gr"}]},
+{v:"Why N⁴? N² choices for pair 1, and for each, N² more pairs to compare. Extra space: O(1).",p:[{...R0,viz:{t:"loops",n:4},big:"O(N⁴)",eq:"N² pairs × N² pairs",cl:"rd"}]},
+{v:"Part 3 · Loops 1+2 and loops 3+4 produce the same pairs and the same sums, again and again.",p:[{...R0,viz:{t:"dup"},big:"Same pairs · Same sums",eq:"computed again and again",cl:"rd"}]},
+{v:"Do we really need to recompute a pair's sum every time?",p:[{...R0,cy:[0,2],ptr:{i:0,j:2},big:"Recompute every time?",eq:"3 + 7 = 10",cl:""}]},
+{v:"From a processed pair we only need: sum → the pair that produced it.",p:[{map:[[10,"(0,2)",1]],big:"sum → pair",eq:"10 → (0,2)",cl:"gr"}]},
+{v:"Part 4 · Optimize with a hash map: key = sum, value = the pair of indexes.",p:[{...R0,code:OP,show:3,hl:[0,1],big:"unordered_map<int, pair<int,int>>",eq:"key = sum    value = (i, j)",cl:""}]},
+{v:"Two loops pick each pair once and compute its sum.",p:[{show:6,hl:[3,5],ptr:{i:0,j:1},cy:[0,1],big:"Pick a pair, compute its sum",eq:"3 + 4 = 7"}]},
+{v:"Case 1: sum not in the map → store the pair, then continue to the next pair.",p:[{show:7,hl:6,eq:"mp.find(7) → NOT FOUND",cl:"rd",big:"Case 1: new sum"},{show:10,hl:[7,8],map:[[7,"(0,1)",1]],eq:"mp[7] = {0,1}   then continue",cl:"gr"}]},
+{v:"Next pairs (0,2) … (0,6) all give new sums, so each is inserted. Then (1,2) arrives.",p:[{ptr:{i:0,j:6},cy:[0,6],map:mf(0),big:"(0,2) … (0,6) inserted",eq:"sums 10, 4, 5, 12, 11 are new",cl:"gr",hl:[7,8]},{ptr:{i:1,j:2},cy:[1,2],map:mf(11),show:10,hl:6,big:"Case 2: sum already in map",eq:"4 + 7 = 11 → FOUND (0,6)",cl:"gr"},{pu:[0,6],eq:"stored (0,6): 3+8 = 11\ncurrent (1,2): 4+7 = 11",cl:"gr"}]},
+{v:"Part 5 · Distinct check: a ≠ i, a ≠ j, b ≠ i, b ≠ j.",p:[{show:14,hl:[10,13],slots:["0","6","1","2"],big:"Part 5 · Distinct indexes",eq:"a=0 b=6 i=1 j=2\n0≠1  0≠2  6≠1  6≠2  ✓",cl:"gr"},{cy:[],pu:[],gr:[0,6,1,2],eq:"all four distinct ✓\ncontinue is skipped",cl:"gr"}]},
+{v:"This array has no real overlap, so a separate small array [2,3,2,3] shows one being rejected.",p:[{...R0,arr:[2,3,2,3],code:OP,show:14,hl:[12,13],cy:[0,3],pu:[0,1],rd:[0],ptr:{i:0,j:3},slots:["0","1","0","3"],map:[[5,"(0,1)",2],[4,"(0,2)"]],big:"Different array: overlap → reject",eq:"(0,3) sum 5 → stored (0,1)\nindex 0 shared → continue ✗",cl:"rd"},{cy:[2,3],pu:[0,1],rd:[],gr:[0,1,2,3],ptr:{i:2,j:3},slots:["0","1","2","3"],hl:[14,16],show:17,map:[[5,"(0,1)",2],[4,"(0,2)"],[6,"(1,3)"]],big:"Disjoint → accept",eq:"(2,3) sum 5 → stored (0,1)\nall distinct ✓ → [0,1,2,3]",cl:"gr"}]},
+{v:"Part 6 · Pairs are visited in lexicographic order, so the first pair stored for a sum is the smallest pair with that sum. It is never overwritten.",p:[{...R0,code:OP,show:10,hl:[6,9],big:"Part 6 · Lexicographic order",eq:"(0,1) (0,2) (0,3) … (1,2) (1,3) …\nmp is never overwritten",cl:""}]},
+{v:"C++ compares vectors left to right. Real example from the dry run: [0,4,1,3] beats [0,6,1,2].",p:[{viz:{t:"txt",h:"<div class='mono' style='line-height:2.1;font-size:13px'>res = [0, 6, 1, 2]<br>cur = [0, 4, 1, 3]<br><span style='color:var(--gr)'>0 == 0</span><br><span style='color:var(--gr)'>4 &lt; 6  →  cur &lt; res ✓</span><br><b>res = cur</b></div>"},big:"cur &lt; res ?".replace('&lt;','<'),eq:"",cl:""}]},
+{v:"Why keeping only the first pair is enough: proof by contradiction.",p:PR.map((_,k)=>({viz:{t:"proof",n:k+1},big:"Correctness proof",eq:(k+1)+" / "+PR.length,cl:""}))},
+{v:"Part 7 · The complete optimized code, block by block.",p:[{...R0,code:OP,show:21,hl:[0,2],big:"1 · Init map and answer",eq:"mp: sum → first pair\nres: best quadruplet",cl:""},{hl:[3,5],big:"2 · Pairs and sum",eq:"two loops, each pair once"},{hl:[6,9],big:"3 · New sum → store, continue",eq:"continue skips the rest of\nthis iteration"},{hl:[10,13],big:"4 · Retrieve, reject overlap",eq:"a = mp[sum].first  b = mp[sum].second"},{hl:[14,16],big:"5 · Candidate and update",eq:"cur = {a,b,i,j}; keep the smaller"},{hl:[18,20],big:"6 · Return",eq:"no answer → {-1,-1,-1,-1}"}]},
+{v:"Part 8 · Dry run in exact loop order: all 21 pairs, none skipped.",t:dry.length*900,p:[{...R0,code:OP,show:21,hl:-1,big:"Part 8 · Dry run",eq:"21 pairs in loop order",cl:""},...dry,{pu:[],cy:[],gr:[0,2,3,5],ptr:null,slots:["0","2","3","5"],big:"Answer = [0, 2, 3, 5]",eq:"3+7 = 1+9 = 10",cl:"gr",hl:-1,res:"[0,2,3,5]"}]},
+{v:"Part 9 · Hash insert/find are O(1) expected, so N² pairs cost O(N²) expected. The map can hold up to N(N−1)/2 sums.",p:[{...R0,viz:{t:"txt",h:"<table class='mono' style='width:100%;font-size:11px;border-collapse:collapse;line-height:2'><tr style='color:var(--mut)'><td></td><td>Time</td><td>Aux space</td></tr><tr><td>Brute force</td><td style='color:var(--rd)'>O(N⁴)</td><td>O(1)</td></tr><tr><td>Optimized</td><td style='color:var(--gr)'>O(N²) expected</td><td>O(N²)</td></tr></table><p style='font-size:10.5px;color:var(--mut);line-height:1.5'>Brute force: 4 nested loops.<br>Optimized: 2 loops + O(1) expected map operations.<br>Heavy hash collisions can degrade the worst case, so O(N²) is expected time, not a strict worst-case bound.</p>"},big:"Part 9 · Complexity",eq:"",cl:"",code:null}]},
+{v:"Part 10 · Recap: compare pairs → same sums recomputed → remember sum → pair → hash map.",p:[{viz:{t:"txt",h:"<div class='mono' style='font-size:11.5px;line-height:1.9'><span style='color:var(--rd)'>Brute force</span><br>generate two pairs, compare sums<br><span style='color:var(--rd)'>Problem</span><br>same pair sums recomputed<br><span style='color:var(--ye)'>Observation</span><br>remember sum → pair of indexes<br><span style='color:var(--gr)'>Optimization</span><br>hash map: O(N²) expected time, O(N²) space</div>"},big:"Recap",eq:""}]},
+{v:"We did not remove the work. We stored it once and reused it.",p:[{viz:{t:"txt",h:"<div class='mono' style='font-size:30px;text-align:center;line-height:3.2'><span style='color:var(--rd)'>O(N⁴)</span><br>↓<br><span style='color:var(--gr)'>O(N²)</span> <span style='font-size:12px'>expected</span></div>"},big:"Store and reuse",eq:"",cl:""}]}
+];
+const steps=[];G.forEach((g,gi)=>g.p.forEach(p=>steps.push({gi,p,d:(g.t||Math.max(2300,g.v.length*65))/g.p.length,n:g.p.length})));
+const $=id=>document.getElementById(id);
+let idx=0,playing=true,tm,spd=1,prevShow=0;
+function stateAt(n){const s={...R0,eq:'',big:'',cl:'',code:null,show:0,hl:-1};for(let i=0;i<=n;i++)Object.assign(s,steps[i].p);return s}
+const mapH=m=>m.map(r=>`<div class="row ${r[2]==1?'new':r[2]==2?'hit':''}"><b>${r[0]}</b>→<span>${r[1]}</span></div>`).join('');
+function vizH(v){
+ if(v.t=='loops'){const L=['i','j','k','l'].slice(0,v.n);let h=v.n==4?'<div style="text-align:center;color:var(--rd);font-weight:700">N × N × N × N</div>':'<div style="text-align:center;color:var(--ye)">work</div>';for(let i=v.n-1;i>=0;i--)h=`<div class="lp"><em class="mono">for ${L[i]} · n</em>${h}</div>`;return h}
+ if(v.t=='txt')return v.h;
+ if(v.t=='proof'){const a=Math.max(0,v.n-3);return PR.slice(a,v.n).map((t,i)=>`<div class="pf ${a+i==v.n-1?'cur':''}">${a+i+1}. ${t}</div>`).join('')}
+ const Q=[['(0,1)',7],['(0,2)',10],['(0,3)',4],['(0,4)',5],['(0,5)',12],['…','']];
+ const col=t=>`<div><h5>${t}</h5>${Q.map((q,i)=>`<div class="row" style="${i==1?'outline:1px solid var(--rd);background:#2a1215':''}"><b>${q[0]}</b><span>${q[1]}</span></div>`).join('')}</div>`;
+ return `<div class="dup mono">${col('Loops 1+2: pair sums')}<div style="align-self:center;color:var(--rd);font-size:22px;font-weight:700">=</div>${col('Loops 3+4: pair sums')}</div>`}
+function render(){
+ const st=steps[idx],g=G[st.gi],s=stateAt(idx),AA=s.arr||A;
+ $('voice').textContent=g.v;
+ const tg=i=>s.ptr?Object.keys(s.ptr).filter(k=>s.ptr[k]==i).map(k=>`<span style="color:var(--${'ij'.includes(k)?'cy':'pu'})">${k}</span>`).join(' '):'';
+ $('arr').innerHTML=AA.map((x,i)=>{const c=s.rd.includes(i)?'rd':s.gr.includes(i)?'gr':s.cy.includes(i)?'cy':s.pu.includes(i)?'pu':'';return `<div class="c"><div class="v mono ${c}">${x}</div><div class="i mono">${i}</div><div class="p mono">${tg(i)}</div></div>`}).join('');
+ const sb=x=>`<div class="s ${x=='?'?'':'f'}">${x}</div>`;
+ $('sl').innerHTML=s.slots?`<div class="sw a"><div class="sg">${sb(s.slots[0])}${sb(s.slots[1])}</div><small>Pair 1 (a, b)</small></div><span style="line-height:24px;color:var(--mut)">=</span><div class="sw b"><div class="sg">${sb(s.slots[2])}${sb(s.slots[3])}</div><small>Pair 2 (c, d)</small></div>`:'';
+ $('big').textContent=s.big;const e=$('eq');e.textContent=s.eq;e.className='mono '+s.cl;
+ const v=$('viz'),mid=[$('code'),$('side')];
+ if(s.viz){v.style.display='block';v.innerHTML=vizH(s.viz);mid.forEach(x=>x.style.display='none')}else{v.style.display='none';mid.forEach(x=>x.style.display='')}
+ const sh=s.code?(s.show||s.code.length):0,inH=i=>Array.isArray(s.hl)?(i>=s.hl[0]&&i<=s.hl[1]):i===s.hl;
+ $('code').innerHTML=s.code?s.code.slice(0,sh).map((l,i)=>`<div class="${inH(i)?'hl':''} ${i>=prevShow&&sh>prevShow?'n':''}">${l.replace(/</g,'&lt;')}</div>`).join(''):'';
+ prevShow=sh;const h=$('code').querySelector('.hl');$('code').scrollTop=h?Math.max(0,h.offsetTop-80):0;
+ $('map').innerHTML=mapH(s.map);
+ $('res').innerHTML=s.res?`<div class="row new"><span>${s.res}</span></div>`:'<span style="color:var(--mut)">—</span>';
+ $('sc').textContent=(st.gi+1)+' / '+G.length;$('pg').style.width=((idx+1)/steps.length*100)+'%';
+}
+function tick(){clearTimeout(tm);render();if(playing)tm=setTimeout(next,steps[idx].d/spd)}
+function next(){idx=idx<steps.length-1?idx+1:0;if(idx==0)prevShow=0;tick()}
+function jump(d){let t=steps[idx].gi+d;if(t<0||t>=G.length)t=0;idx=steps.findIndex(x=>x.gi==t);prevShow=0;tick()}
+$('nx').onclick=()=>jump(1);$('pv').onclick=()=>jump(-1);
+$('pl').onclick=()=>{playing=!playing;$('pl').textContent=playing?'Pause':'Play';tick()};
+$('sp').onclick=()=>{spd=spd==1?1.5:spd==1.5?2:1;$('sp').textContent=spd+'×';tick()};
+function fit(){const k=Math.min(1,(innerHeight-64)/640,(innerWidth-16)/360),w=$('wrap');w.style.transform='scale('+k+')';w.style.marginBottom=(640*k-640)+'px'}
+addEventListener('resize',fit);fit();tick();
+</script></body></html>
